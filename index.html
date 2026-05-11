@@ -1,149 +1,201 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
+<!-- saved from url=(0054)file:///C:/Users/cds04/Downloads/japan-travel-app.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>여행 일본어 🎌</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;background:#f9f7f4;color:#1a1a1a;min-height:100vh}
-.app{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;position:relative}
+.app{max-width:480px;margin:0 auto;background:#fff;min-height:100vh}
 .screen{display:none}.screen.active{display:block}
 .topbar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #e8e5e0;background:#fff;position:sticky;top:0;z-index:10}
-.back-btn{background:none;border:none;cursor:pointer;color:#888;padding:0;display:flex;align-items:center;font-size:20px;line-height:1}
+.back-btn{background:none;border:none;cursor:pointer;color:#888;padding:0;font-size:20px;line-height:1}
 .topbar-title{font-size:16px;font-weight:600;color:#1a1a1a;flex:1}
 .topbar-right{font-size:12px;color:#888}
 .switch-btn{background:none;border:1px solid #e0ddd8;border-radius:8px;padding:5px 11px;cursor:pointer;font-size:12px;color:#666}
 .sec-label{font-size:11px;font-weight:600;color:#999;letter-spacing:.06em;text-transform:uppercase;padding:18px 16px 8px}
 .nav-list{padding:0 16px;display:flex;flex-direction:column;gap:8px}
-.nav-item{display:flex;align-items:center;gap:12px;padding:14px 14px;background:#fff;border:1px solid #e8e5e0;border-radius:14px;cursor:pointer;transition:all .15s}
-.nav-item:active{background:#f5f3f0;transform:scale(0.99)}
+.nav-item{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border:1px solid #e8e5e0;border-radius:14px;cursor:pointer}
+.nav-item:active{background:#f5f3f0}
 .nav-icon{font-size:22px;width:32px;text-align:center;flex-shrink:0}
 .nav-text{flex:1}.nav-title{font-size:14px;font-weight:600;color:#1a1a1a}
 .nav-sub{font-size:12px;color:#888;margin-top:2px}
 .nb-wrap{width:56px;height:4px;background:#e8e5e0;border-radius:99px;overflow:hidden;flex-shrink:0}
 .nb-fill{height:100%;border-radius:99px;transition:width .4s}
 .fill-me{background:#c0392b}.fill-wife{background:#d4537e}
-.badge-new{font-size:10px;padding:2px 6px;background:#fef0ee;color:#c0392b;border-radius:4px;margin-left:6px;vertical-align:middle;font-weight:600}
 .user-section{padding:32px 20px}
-.u-heading{font-size:22px;font-weight:700;color:#1a1a1a;margin-bottom:6px}
-.u-sub{font-size:14px;color:#666;margin-bottom:28px;line-height:1.6}
 .user-cards{display:flex;flex-direction:column;gap:10px}
-.user-card{display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border:1px solid #e8e5e0;border-radius:16px;cursor:pointer;transition:all .15s}
-.user-card:active{background:#f5f3f0;transform:scale(0.99)}
+.user-card{display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border:1px solid #e8e5e0;border-radius:16px;cursor:pointer}
+.user-card:active{background:#f5f3f0}
 .u-av{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
 .av-me{background:#fef0ee}.av-wife{background:#fbeaf0}
 .u-name{font-size:16px;font-weight:600;color:#1a1a1a}
 .u-prog{font-size:12px;color:#888;margin-top:2px}
 .u-bar{height:3px;background:#e8e5e0;border-radius:99px;margin-top:7px;overflow:hidden}
-.u-bar-fill{height:100%;border-radius:99px;transition:width .4s}
+.u-bar-fill{height:100%;border-radius:99px}
 .daily-box{margin:14px 16px 0;padding:14px 16px;background:#f9f7f4;border:1px solid #e8e5e0;border-radius:16px}
 .daily-lbl{font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
 .daily-items{display:flex;flex-direction:column;gap:8px}
 .d-item{background:#fff;border:1px solid #e8e5e0;border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:10px}
 .d-main{flex:1}.d-jp{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:1px}
 .d-ro{font-size:11px;color:#c0392b;margin-bottom:1px;font-weight:500}.d-kr{font-size:12px;color:#666}
-.spk-xs{width:32px;height:32px;border-radius:50%;border:1px solid #e0ddd8;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#888;flex-shrink:0;font-size:16px;transition:all .15s}
-.spk-xs:active{background:#f5f3f0;color:#c0392b}
+.spk-xs{width:32px;height:32px;border-radius:50%;border:1px solid #e0ddd8;background:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:#888;flex-shrink:0}
 .spk-xs.speaking{border-color:#c0392b;color:#c0392b}
-.topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 16px}
-.tc{padding:15px;background:#fff;border:1px solid #e8e5e0;border-radius:16px;cursor:pointer;transition:all .15s}
-.tc:active{background:#f5f3f0;transform:scale(0.98)}
+.topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 16px 20px}
+.tc{padding:15px;background:#fff;border:1px solid #e8e5e0;border-radius:16px;cursor:pointer}
+.tc:active{background:#f5f3f0}
 .tc-icon{font-size:24px;margin-bottom:8px}.tc-name{font-size:14px;font-weight:600;color:#1a1a1a}
 .tc-cnt{font-size:12px;color:#888;margin-top:2px}
 .tc-bar{height:3px;border-radius:99px;background:#e8e5e0;margin-top:10px;overflow:hidden}
-.tc-fill{height:100%;border-radius:99px;background:#c0392b;transition:width .3s}
+.tc-fill{height:100%;border-radius:99px;background:#c0392b}
 .pw{padding:0 16px 32px}
-.yt-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#f9f7f4;border:1px solid #e8e5e0;border-radius:12px;text-decoration:none;margin:14px 0;transition:all .15s}
-.yt-btn:active{background:#f0ede8}
+.yt-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#f9f7f4;border:1px solid #e8e5e0;border-radius:12px;text-decoration:none;margin:14px 0}
 .yt-logo{width:24px;height:24px;background:#FF0000;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .yt-logo svg{width:12px;height:12px;fill:white}
-.yt-info{flex:1}.yt-t{font-size:13px;font-weight:600;color:#1a1a1a}
-.yt-s{font-size:11px;color:#888}
-.ext-icon{font-size:14px;color:#bbb}
+.yt-info{flex:1}.yt-t{font-size:13px;font-weight:600;color:#1a1a1a}.yt-s{font-size:11px;color:#888}
 .pl{display:flex;flex-direction:column;gap:8px}
-.pc{background:#fff;border:1px solid #e8e5e0;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;transition:border-color .15s}
+.pc{background:#fff;border:1px solid #e8e5e0;border-radius:14px;padding:12px 14px}
 .pc.done{border-color:#4caf50}
-.pm{flex:1;min-width:0}.p-jp{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:2px}
+.pc-top{display:flex;align-items:center;gap:10px}
+.pm{flex:1;min-width:0}
+.p-jp{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:2px}
 .p-ro{font-size:11px;color:#c0392b;margin-bottom:2px;font-weight:500}.p-kr{font-size:13px;color:#666}
-.spk-btn{width:36px;height:36px;border-radius:50%;border:1px solid #e0ddd8;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#888;flex-shrink:0;font-size:18px;transition:all .15s}
-.spk-btn:active{background:#f5f3f0}.spk-btn.speaking{border-color:#c0392b;color:#c0392b}
+.spk-btn{width:36px;height:36px;border-radius:50%;border:1px solid #e0ddd8;background:none;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;color:#888;flex-shrink:0}
+.spk-btn.speaking{border-color:#c0392b;color:#c0392b}
 .done-dot{width:8px;height:8px;border-radius:50%;background:#4caf50;flex-shrink:0}
+.master-btn{margin-top:9px;width:100%;padding:8px;border:1px dashed #d0ccc8;border-radius:10px;background:none;cursor:pointer;font-size:12px;color:#aaa;font-family:inherit;transition:all .15s;text-align:center}
+.master-btn:active{border-color:#f0a500;color:#f0a500;background:#fffbf0}
+.mastered-section{margin-top:14px;padding:12px 14px;background:#fffcf0;border:1px solid #f0d080;border-radius:14px}
+.mastered-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:0}
+.mastered-label{font-size:13px;font-weight:600;color:#b8860b}
+.toggle-btn{font-size:12px;padding:4px 10px;border:1px solid #f0d080;border-radius:8px;background:none;cursor:pointer;color:#b8860b}
+.mastered-list{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+.mc-card{background:#fff;border:1px solid #f0d080;border-radius:12px;padding:10px 13px;display:flex;align-items:center;gap:10px;opacity:.85}
 .qbox{margin-top:20px;padding:16px;background:#f9f7f4;border-radius:16px;border:1px solid #e8e5e0}
 .q-lbl{font-size:12px;font-weight:600;color:#888;margin-bottom:10px}
 .q-q{font-size:15px;font-weight:600;color:#1a1a1a;padding:12px 14px;background:#fff;border-radius:12px;border:1px solid #e8e5e0;margin-bottom:10px;line-height:1.4}
 .q-opts{display:flex;flex-direction:column;gap:7px}
-.qopt{padding:10px 13px;border:1px solid #e0ddd8;border-radius:12px;background:#fff;cursor:pointer;font-size:14px;color:#1a1a1a;text-align:left;transition:all .15s;font-family:inherit}
+.qopt{padding:10px 13px;border:1px solid #e0ddd8;border-radius:12px;background:#fff;cursor:pointer;font-size:14px;color:#1a1a1a;text-align:left;font-family:inherit}
 .qopt:active:not(:disabled){background:#f5f3f0}
 .qopt.correct{background:#f0faf0;border-color:#4caf50;color:#2e7d32}
 .qopt.wrong{background:#fff0ee;border-color:#f44336;color:#c62828}
 .q-res{font-size:13px;margin-top:9px;min-height:20px;font-weight:500}
 .q-next{margin-top:10px;font-size:13px;color:#c0392b;background:none;border:1px solid #c0392b;border-radius:10px;padding:7px 16px;cursor:pointer;font-family:inherit;font-weight:500;display:none}
+.vault-wrap{padding:0 16px 32px}
+.vault-empty{padding:48px 20px;text-align:center;color:#bbb;font-size:14px;line-height:2}
+.v-sec-lbl{font-size:12px;font-weight:600;color:#888;margin:16px 0 8px;padding:6px 11px;background:#f5f3f0;border-radius:10px}
+.vc{background:#fff;border:1px solid #e8e5e0;border-radius:14px;padding:13px 14px;margin-bottom:8px}
+.vc-top{display:flex;align-items:center;gap:10px}
+.vc-main{flex:1}
+.vc-jp{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:2px}
+.vc-ro{font-size:11px;color:#c0392b;font-weight:500;margin-bottom:2px}.vc-kr{font-size:13px;color:#666}
+.vc-actions{display:flex;gap:6px;margin-top:10px}
+.vc-btn{flex:1;padding:8px;border-radius:10px;border:none;cursor:pointer;font-size:12px;font-family:inherit;font-weight:600}
+.vc-ok{background:#f0faf0;color:#2e7d32}
+.vc-no{background:#fff0ee;color:#c0392b}
 .hira-wrap{padding:0 16px 32px}
 .hrow-lbl{font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px}
 .hrow{display:flex;gap:7px;flex-wrap:wrap}
-.hcard{width:58px;height:66px;background:#fff;border:1px solid #e8e5e0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .15s}
-.hcard:active{transform:scale(0.95)}.hcard.lh{border-color:#4caf50;background:#f0faf0}
+.hcard{width:58px;height:66px;background:#fff;border:1px solid #e8e5e0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.hcard:active{transform:scale(.95)}.hcard.lh{border-color:#4caf50;background:#f0faf0}
 .h-c{font-size:24px;color:#1a1a1a;line-height:1}.h-r{font-size:10px;color:#888;margin-top:4px;font-weight:500}.hcard.lh .h-r{color:#4caf50}
 .kata-wrap{padding:0 16px 32px}
 .kintro{padding:10px 0 6px;font-size:13px;color:#666;line-height:1.7}
 .kg-lbl{font-size:12px;font-weight:600;color:#666;margin:16px 0 9px;padding:7px 11px;background:#f5f3f0;border-radius:10px}
 .kcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
-.kcard{background:#fff;border:1px solid #e8e5e0;border-radius:14px;padding:11px 13px;cursor:pointer;display:flex;align-items:center;gap:9px;transition:all .15s}
-.kcard:active{transform:scale(0.97)}.kcard.lk{border-color:#4caf50;background:#f0faf0}
+.kcard{background:#fff;border:1px solid #e8e5e0;border-radius:14px;padding:11px 13px;cursor:pointer;display:flex;align-items:center;gap:9px}
+.kcard:active{transform:scale(.97)}.kcard.lk{border-color:#4caf50;background:#f0faf0}
 .k-c{font-size:18px;font-weight:600;color:#1a1a1a;flex-shrink:0;width:28px;text-align:center}
 .k-w{font-size:13px;font-weight:600;color:#1a1a1a}.k-k{font-size:11px;color:#888;margin-top:2px}
 .tip-box{margin-top:18px;padding:13px 15px;background:#fff8f5;border-left:3px solid #c0392b;font-size:13px;color:#666;line-height:1.7}
-.other-stat{padding:0 16px 20px}
 .other-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #e8e5e0}
 </style>
 </head>
 <body>
 <div class="app">
 
-<div id="sc-user" class="screen active">
+<div id="sc-user" class="screen">
   <div class="user-section">
     <div style="font-size:28px;margin-bottom:10px">🎌</div>
-    <div class="u-heading">안녕하세요!</div>
-    <div class="u-sub">누구로 시작할까요?<br>각자 진도가 따로 저장돼요.</div>
-    <div class="user-cards" id="user-cards"></div>
+    <div style="font-size:22px;font-weight:700;margin-bottom:6px">안녕하세요!</div>
+    <div style="font-size:14px;color:#666;margin-bottom:28px;line-height:1.6">누구로 시작할까요?<br>각자 진도가 따로 저장돼요.</div>
+    <div class="user-cards" id="user-cards"><div class="user-card" onclick="selU(&#39;me&#39;)">
+      <div class="u-av av-me">👨</div>
+      <div style="flex:1"><div class="u-name">나</div>
+      <div class="u-prog">표현 0/50 · ⭐외운 것 0개</div>
+      <div class="u-bar"><div class="u-bar-fill fill-me" style="width:0%"></div></div></div>
+      <span style="color:#ccc;font-size:20px">›</span>
+    </div><div class="user-card" onclick="selU(&#39;wife&#39;)">
+      <div class="u-av av-wife">👩</div>
+      <div style="flex:1"><div class="u-name">아내</div>
+      <div class="u-prog">표현 0/50 · ⭐외운 것 0개</div>
+      <div class="u-bar"><div class="u-bar-fill fill-wife" style="width:0%"></div></div></div>
+      <span style="color:#ccc;font-size:20px">›</span>
+    </div></div>
   </div>
 </div>
 
-<div id="sc-home" class="screen">
+<div id="sc-home" class="screen active">
   <div class="topbar">
-    <span class="topbar-title" id="home-title"></span>
+    <span class="topbar-title" id="home-title">👨 나의 학습</span>
     <button class="switch-btn" onclick="goUser()">사용자 전환</button>
   </div>
-  <div id="daily-box" class="daily-box"></div>
+  <div id="daily-box" class="daily-box">
+    <div class="daily-lbl">☀️ 오늘의 표현 3개</div>
+    <div class="daily-items">
+      <div class="d-item">
+        <div class="d-main"><div class="d-jp">カードで払えますか？</div><div class="d-ro">카-도데 하라에마스까</div><div class="d-kr">카드로 낼 수 있나요?</div></div>
+        <button class="spk-xs" onclick="spkT(&#39;カードで払えますか？&#39;,this)" aria-label="발음">🔊</button>
+      </div>
+      <div class="d-item">
+        <div class="d-main"><div class="d-jp">これは何ですか？</div><div class="d-ro">코레와 난데스까</div><div class="d-kr">이건 뭔가요?</div></div>
+        <button class="spk-xs" onclick="spkT(&#39;これは何ですか？&#39;,this)" aria-label="발음">🔊</button>
+      </div>
+      <div class="d-item">
+        <div class="d-main"><div class="d-jp">両替はどこですか？</div><div class="d-ro">료-가에와 도코데스까</div><div class="d-kr">환전소는 어디인가요?</div></div>
+        <button class="spk-xs" onclick="spkT(&#39;両替はどこですか？&#39;,this)" aria-label="발음">🔊</button>
+      </div></div></div>
   <div class="sec-label">학습 메뉴</div>
   <div class="nav-list">
-    <div class="nav-item" onclick="go('sc-hira')">
+    <div class="nav-item" onclick="go(&#39;sc-hira&#39;)">
       <div class="nav-icon">あ</div>
       <div class="nav-text"><div class="nav-title">히라가나 기초</div><div class="nav-sub">46자 발음 익히기</div></div>
-      <div class="nb-wrap"><div id="nb-hira" class="nb-fill" style="width:0%"></div></div>
-      <span style="color:#ccc;font-size:16px">›</span>
+      <div class="nb-wrap"><div id="nb-hira" class="nb-fill fill-me" style="width:0%"></div></div>
+      <span style="color:#ccc;font-size:18px">›</span>
     </div>
-    <div class="nav-item" onclick="go('sc-kata')">
+    <div class="nav-item" onclick="go(&#39;sc-kata&#39;)">
       <div class="nav-icon">ア</div>
-      <div class="nav-text"><div class="nav-title">가타카나 메뉴판<span class="badge-new">신규</span></div><div class="nav-sub">식당·카페 음식 단어 25개</div></div>
-      <div class="nb-wrap"><div id="nb-kata" class="nb-fill" style="width:0%"></div></div>
-      <span style="color:#ccc;font-size:16px">›</span>
+      <div class="nav-text"><div class="nav-title">가타카나 메뉴판</div><div class="nav-sub">식당·카페 음식 단어 25개</div></div>
+      <div class="nb-wrap"><div id="nb-kata" class="nb-fill fill-me" style="width:0%"></div></div>
+      <span style="color:#ccc;font-size:18px">›</span>
     </div>
-    <div class="nav-item" onclick="go('sc-topics')">
+    <div class="nav-item" onclick="go(&#39;sc-topics&#39;)">
       <div class="nav-icon">✈️</div>
-      <div class="nav-text"><div class="nav-title">여행 표현</div><div class="nav-sub">식당 20개 포함 총 56개 표현</div></div>
-      <div class="nb-wrap"><div id="nb-travel" class="nb-fill" style="width:0%"></div></div>
-      <span style="color:#ccc;font-size:16px">›</span>
+      <div class="nav-text"><div class="nav-title">여행 표현</div><div class="nav-sub">56개 표현 · 상황별</div></div>
+      <div class="nb-wrap"><div id="nb-travel" class="nb-fill fill-me" style="width:0%"></div></div>
+      <span style="color:#ccc;font-size:18px">›</span>
+    </div>
+    <div class="nav-item" onclick="go(&#39;sc-vault&#39;)" style="border-color:#f0d080;background:#fffcf0">
+      <div class="nav-icon">⭐</div>
+      <div class="nav-text">
+        <div class="nav-title" style="color:#b8860b">외운 표현 보관함</div>
+        <div class="nav-sub" id="vault-nav-sub">완벽히 외운 표현 모아보기</div>
+      </div>
+      <span style="color:#ccc;font-size:18px">›</span>
     </div>
   </div>
   <div class="sec-label" style="margin-top:6px">상대방 진도</div>
-  <div class="other-stat" id="other-stat"></div>
+  <div style="padding:0 16px 20px" id="other-stat"><div class="other-row">
+    <div style="font-size:22px">👩</div>
+    <div><div style="font-size:14px;font-weight:600">아내</div>
+    <div style="font-size:12px;color:#888;margin-top:2px">표현 0/50 · ⭐외운 것 0개</div></div>
+  </div></div>
 </div>
 
 <div id="sc-hira" class="screen">
   <div class="topbar">
-    <button class="back-btn" onclick="go('sc-home')" aria-label="뒤로">←</button>
+    <button class="back-btn" onclick="go(&#39;sc-home&#39;)" aria-label="뒤로">←</button>
     <span class="topbar-title">히라가나 기초</span>
     <span class="topbar-right" id="hira-lbl"></span>
   </div>
@@ -152,7 +204,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans
 
 <div id="sc-kata" class="screen">
   <div class="topbar">
-    <button class="back-btn" onclick="go('sc-home')" aria-label="뒤로">←</button>
+    <button class="back-btn" onclick="go(&#39;sc-home&#39;)" aria-label="뒤로">←</button>
     <span class="topbar-title">가타카나 메뉴판</span>
     <span class="topbar-right" id="kata-lbl"></span>
   </div>
@@ -161,7 +213,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans
 
 <div id="sc-topics" class="screen">
   <div class="topbar">
-    <button class="back-btn" onclick="go('sc-home')" aria-label="뒤로">←</button>
+    <button class="back-btn" onclick="go(&#39;sc-home&#39;)" aria-label="뒤로">←</button>
     <span class="topbar-title">여행 표현</span>
   </div>
   <div style="padding:12px 16px 8px;font-size:13px;color:#888">주제를 선택하세요</div>
@@ -170,15 +222,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans
 
 <div id="sc-phrase" class="screen">
   <div class="topbar">
-    <button class="back-btn" onclick="go('sc-topics')" aria-label="뒤로">←</button>
+    <button class="back-btn" onclick="go(&#39;sc-topics&#39;)" aria-label="뒤로">←</button>
     <span class="topbar-title" id="phrase-title"></span>
     <span class="topbar-right" id="phrase-lbl"></span>
   </div>
   <div class="pw" id="phrase-content"></div>
 </div>
 
+<div id="sc-vault" class="screen">
+  <div class="topbar">
+    <button class="back-btn" onclick="go(&#39;sc-home&#39;)" aria-label="뒤로">←</button>
+    <span class="topbar-title">⭐ 외운 표현 보관함</span>
+    <span class="topbar-right" id="vault-lbl"></span>
+  </div>
+  <div class="vault-wrap" id="vault-content"></div>
 </div>
 
+</div>
 <script>
 const USERS=[{id:'me',name:'나',icon:'👨',avCls:'av-me',fillCls:'fill-me'},{id:'wife',name:'아내',icon:'👩',avCls:'av-wife',fillCls:'fill-wife'}];
 const HIRA=[
@@ -194,23 +254,10 @@ const HIRA=[
   {row:'わ행',chars:[{c:'わ',r:'wa'},{c:'を',r:'wo'},{c:'ん',r:'n'}]},
 ];
 const KATA_GROUPS=[
-  {label:'음료 🍺',items:[
-    {k:'ビール',r:'비-루',kr:'맥주'},{k:'コーヒー',r:'코-히-',kr:'커피'},{k:'ジュース',r:'쥬-스',kr:'주스'},
-    {k:'ワイン',r:'와인',kr:'와인'},{k:'ウーロン茶',r:'우-론차',kr:'우롱차'},{k:'コーラ',r:'코-라',kr:'콜라'},
-  ]},
-  {label:'음식 🍽️',items:[
-    {k:'ステーキ',r:'스테-키',kr:'스테이크'},{k:'ピザ',r:'피자',kr:'피자'},{k:'パスタ',r:'파스타',kr:'파스타'},
-    {k:'カレー',r:'카레-',kr:'카레'},{k:'ハンバーグ',r:'함바-구',kr:'함박스테이크'},{k:'サラダ',r:'사라다',kr:'샐러드'},
-    {k:'スープ',r:'스-프',kr:'수프'},{k:'サンドイッチ',r:'산도잇치',kr:'샌드위치'},
-  ]},
-  {label:'디저트 🍰',items:[
-    {k:'ケーキ',r:'케-키',kr:'케이크'},{k:'アイス',r:'아이스',kr:'아이스크림'},{k:'プリン',r:'푸린',kr:'푸딩'},
-    {k:'チョコレート',r:'쵸코레-토',kr:'초콜릿'},
-  ]},
-  {label:'메뉴판 필수 단어 📋',items:[
-    {k:'メニュー',r:'메뉴-',kr:'메뉴'},{k:'セット',r:'셋토',kr:'세트 메뉴'},{k:'サービス',r:'사-비스',kr:'서비스'},
-    {k:'テイクアウト',r:'테이쿠아우토',kr:'테이크아웃'},
-  ]},
+  {label:'음료 🍺',items:[{k:'ビール',r:'비-루',kr:'맥주'},{k:'コーヒー',r:'코-히-',kr:'커피'},{k:'ジュース',r:'쥬-스',kr:'주스'},{k:'ワイン',r:'와인',kr:'와인'},{k:'ウーロン茶',r:'우-론차',kr:'우롱차'},{k:'コーラ',r:'코-라',kr:'콜라'}]},
+  {label:'음식 🍽️',items:[{k:'ステーキ',r:'스테-키',kr:'스테이크'},{k:'ピザ',r:'피자',kr:'피자'},{k:'パスタ',r:'파스타',kr:'파스타'},{k:'カレー',r:'카레-',kr:'카레'},{k:'ハンバーグ',r:'함바-구',kr:'함박스테이크'},{k:'サラダ',r:'사라다',kr:'샐러드'},{k:'スープ',r:'스-프',kr:'수프'},{k:'サンドイッチ',r:'산도잇치',kr:'샌드위치'}]},
+  {label:'디저트 🍰',items:[{k:'ケーキ',r:'케-키',kr:'케이크'},{k:'アイス',r:'아이스',kr:'아이스크림'},{k:'プリン',r:'푸린',kr:'푸딩'},{k:'チョコレート',r:'쵸코레-토',kr:'초콜릿'}]},
+  {label:'메뉴판 필수 📋',items:[{k:'メニュー',r:'메뉴-',kr:'메뉴'},{k:'セット',r:'셋토',kr:'세트 메뉴'},{k:'サービス',r:'사-비스',kr:'서비스'},{k:'テイクアウト',r:'테이쿠아우토',kr:'테이크아웃'}]},
 ];
 const ALL_KATA=KATA_GROUPS.flatMap(g=>g.items);
 const TOPICS=[
@@ -285,45 +332,51 @@ const TOPICS=[
 ];
 const ALL_PHRASES=TOPICS.flatMap(t=>t.phrases);
 const ALL_HIRA=HIRA.flatMap(r=>r.chars);
-const KEY='jp_v3';
-let ST={me:{hira:[],kata:[],travel:{}},wife:{hira:[],kata:[],travel:{}}};
-try{const s=localStorage.getItem(KEY);if(s){const p=JSON.parse(s);ST.me=Object.assign({hira:[],kata:[],travel:{}},p.me||{});ST.wife=Object.assign({hira:[],kata:[],travel:{}},p.wife||{});}}catch(e){}
+const KEY='jp_v4';
+let ST={me:{hira:[],kata:[],travel:{},mastered:[]},wife:{hira:[],kata:[],travel:{},mastered:[]}};
+try{const s=localStorage.getItem(KEY);if(s){const p=JSON.parse(s);['me','wife'].forEach(id=>{ST[id]=Object.assign({hira:[],kata:[],travel:{},mastered:[]},p[id]||{});});}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
-let CU=null,CT=null,QI=0,QA=false;
+
+let CU=null,CT=null,QI=0,QA=false,showM=false;
 function ud(){return ST[CU.id];}
 function tH(uid){return(ST[uid].hira||[]).length;}
 function tK(uid){return(ST[uid].kata||[]).length;}
 function tT(uid){return Object.values(ST[uid].travel||{}).flat().length;}
+function tM(uid){return(ST[uid].mastered||[]).length;}
+function isMastered(jp){return(ud().mastered||[]).includes(jp);}
+
 function goUser(){showSc('sc-user');renderUS();}
-function go(id){showSc(id);if(id==='sc-home')renderHome();else if(id==='sc-hira')renderHira();else if(id==='sc-kata')renderKata();else if(id==='sc-topics')renderTopics();}
+function go(id){showSc(id);if(id==='sc-home')renderHome();else if(id==='sc-hira')renderHira();else if(id==='sc-kata')renderKata();else if(id==='sc-topics')renderTopics();else if(id==='sc-vault')renderVault();}
 function showSc(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+
 function renderUS(){
   document.getElementById('user-cards').innerHTML=USERS.map(u=>{
     const tot=tH(u.id)+tK(u.id)+tT(u.id),mx=ALL_HIRA.length+ALL_KATA.length+ALL_PHRASES.length;
     return`<div class="user-card" onclick="selU('${u.id}')">
       <div class="u-av ${u.avCls}">${u.icon}</div>
       <div style="flex:1"><div class="u-name">${u.name}</div>
-      <div class="u-prog">히라 ${tH(u.id)}/${ALL_HIRA.length} · 가타 ${tK(u.id)}/${ALL_KATA.length} · 표현 ${tT(u.id)}/${ALL_PHRASES.length}</div>
+      <div class="u-prog">표현 ${tT(u.id)}/${ALL_PHRASES.length} · ⭐외운 것 ${tM(u.id)}개</div>
       <div class="u-bar"><div class="u-bar-fill ${u.fillCls}" style="width:${Math.round(tot/mx*100)}%"></div></div></div>
       <span style="color:#ccc;font-size:20px">›</span>
     </div>`;
   }).join('');
 }
+
 function selU(uid){CU=USERS.find(u=>u.id===uid);go('sc-home');}
+
 function renderHome(){
   document.getElementById('home-title').textContent=CU.icon+' '+CU.name+'의 학습';
   const fc=CU.id==='me'?'fill-me':'fill-wife';
-  const hP=Math.round(tH(CU.id)/ALL_HIRA.length*100);
-  const kP=Math.round(tK(CU.id)/ALL_KATA.length*100);
-  const tP=Math.round(tT(CU.id)/ALL_PHRASES.length*100);
-  document.getElementById('nb-hira').className='nb-fill '+fc;document.getElementById('nb-hira').style.width=hP+'%';
-  document.getElementById('nb-kata').className='nb-fill '+fc;document.getElementById('nb-kata').style.width=kP+'%';
-  document.getElementById('nb-travel').className='nb-fill '+fc;document.getElementById('nb-travel').style.width=tP+'%';
+  document.getElementById('nb-hira').className='nb-fill '+fc;document.getElementById('nb-hira').style.width=Math.round(tH(CU.id)/ALL_HIRA.length*100)+'%';
+  document.getElementById('nb-kata').className='nb-fill '+fc;document.getElementById('nb-kata').style.width=Math.round(tK(CU.id)/ALL_KATA.length*100)+'%';
+  document.getElementById('nb-travel').className='nb-fill '+fc;document.getElementById('nb-travel').style.width=Math.round(tT(CU.id)/ALL_PHRASES.length*100)+'%';
+  const mc=tM(CU.id);
+  document.getElementById('vault-nav-sub').textContent=mc>0?`⭐ ${mc}개 저장됨 · 눌러서 복습하기`:'완벽히 외운 표현 모아보기';
   const seed=new Date().getDate();
   const daily=[0,7,14].map(o=>ALL_PHRASES[(seed+o)%ALL_PHRASES.length]);
   document.getElementById('daily-box').innerHTML=`
     <div class="daily-lbl">☀️ 오늘의 표현 3개</div>
-    <div class="daily-items">${daily.map((p,i)=>`
+    <div class="daily-items">${daily.map(p=>`
       <div class="d-item">
         <div class="d-main"><div class="d-jp">${p.jp}</div><div class="d-ro">${p.ro}</div><div class="d-kr">${p.kr}</div></div>
         <button class="spk-xs" onclick="spkT('${p.jp.replace(/'/g,"&#39;")}',this)" aria-label="발음">🔊</button>
@@ -331,10 +384,147 @@ function renderHome(){
   const ot=USERS.find(u=>u.id!==CU.id);
   document.getElementById('other-stat').innerHTML=`<div class="other-row">
     <div style="font-size:22px">${ot.icon}</div>
-    <div><div style="font-size:14px;font-weight:600;color:#1a1a1a">${ot.name}</div>
-    <div style="font-size:12px;color:#888;margin-top:2px">히라 ${tH(ot.id)}/${ALL_HIRA.length} · 가타 ${tK(ot.id)}/${ALL_KATA.length} · 표현 ${tT(ot.id)}/${ALL_PHRASES.length}</div></div>
+    <div><div style="font-size:14px;font-weight:600">${ot.name}</div>
+    <div style="font-size:12px;color:#888;margin-top:2px">표현 ${tT(ot.id)}/${ALL_PHRASES.length} · ⭐외운 것 ${tM(ot.id)}개</div></div>
   </div>`;
 }
+
+function renderTopics(){
+  document.getElementById('topic-grid').innerHTML=TOPICS.map(t=>{
+    const done=(ud().travel[t.id]||[]).length;
+    const mCount=(ud().mastered||[]).filter(jp=>t.phrases.some(p=>p.jp===jp)).length;
+    const pct=Math.round(done/t.phrases.length*100);
+    return`<div class="tc" onclick="showTopic('${t.id}')">
+      <div class="tc-icon">${t.icon}</div><div class="tc-name">${t.name}</div>
+      <div class="tc-cnt">${done}/${t.phrases.length}${mCount>0?' · ⭐'+mCount:''}</div>
+      <div class="tc-bar"><div class="tc-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function showTopic(id){
+  CT=TOPICS.find(t=>t.id===id);QI=0;QA=false;showM=false;
+  document.getElementById('phrase-title').textContent=CT.icon+' '+CT.name;
+  renderPhrase();showSc('sc-phrase');
+}
+
+function renderPhrase(){
+  const t=CT,done=ud().travel[t.id]||[],masteredList=ud().mastered||[];
+  const active=t.phrases.filter(p=>!masteredList.includes(p.jp));
+  const mastered=t.phrases.filter(p=>masteredList.includes(p.jp));
+  const isSrch=t.yt.url.includes('results');
+  const ytBdg=isSrch?'<span style="font-size:10px;padding:2px 6px;background:#fff8ee;color:#92400e;border-radius:4px;margin-left:4px">검색</span>':'<span style="font-size:10px;padding:2px 6px;background:#f0faf0;color:#2e7d32;border-radius:4px;margin-left:4px">추천</span>';
+  document.getElementById('phrase-lbl').textContent=done.length+'/'+t.phrases.length;
+
+  const activeHTML=active.map(p=>{
+    const isL=done.includes(p.jp);
+    const jp_safe=p.jp.replace(/'/g,"&#39;");
+    return`<div class="pc${isL?' done':''}">
+      <div class="pc-top">
+        <div class="pm"><div class="p-jp">${p.jp}</div><div class="p-ro">${p.ro}</div><div class="p-kr">${p.kr}</div></div>
+        ${isL?'<div class="done-dot"></div>':''}
+        <button class="spk-btn" onclick="spkP('${jp_safe}','${t.id}',this)">🔊</button>
+      </div>
+      <button class="master-btn" onclick="masterPhrase('${jp_safe}')">⭐ 완벽히 외웠어요 — 보관함으로 보내기</button>
+    </div>`;
+  }).join('');
+
+  const masteredHTML=mastered.length>0?`
+    <div class="mastered-section">
+      <div class="mastered-header">
+        <span class="mastered-label">⭐ 외운 표현 ${mastered.length}개</span>
+        <button class="toggle-btn" onclick="toggleM()">${showM?'접기':'펼쳐보기'}</button>
+      </div>
+      ${showM?`<div class="mastered-list">${mastered.map(p=>`
+        <div class="mc-card">
+          <div class="pm"><div class="p-jp">${p.jp}</div><div class="p-ro">${p.ro}</div><div class="p-kr">${p.kr}</div></div>
+          <button class="spk-btn" onclick="spkT('${p.jp.replace(/'/g,"&#39;")}',this)">🔊</button>
+        </div>`).join('')}</div>`:''}
+    </div>`:'';
+
+  const pool=active.length>=2?active:t.phrases;
+  const qi=Math.min(QI,pool.length-1);
+
+  document.getElementById('phrase-content').innerHTML=`
+    <a class="yt-btn" href="${t.yt.url}" target="_blank" rel="noopener">
+      <div class="yt-logo"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.7 2.7 0 00-1.9-1.9C18 5 12 5 12 5s-6 0-7.7.3A2.7 2.7 0 002.4 7.2 28 28 0 002 12a28 28 0 00.4 4.8 2.7 2.7 0 001.9 1.9C6 19 12 19 12 19s6 0 7.7-.3a2.7 2.7 0 001.9-1.9A28 28 0 0022 12a28 28 0 00-.4-4.8z"/><polygon points="10,15 15,12 10,9" fill="white"/></svg></div>
+      <div class="yt-info"><div class="yt-t">${t.yt.title}${ytBdg}</div><div class="yt-s">${t.yt.sub}</div></div>
+      <span style="color:#bbb">↗</span>
+    </a>
+    <div class="pl">${activeHTML}</div>
+    ${masteredHTML}
+    ${pool.length>=2?`<div class="qbox" id="qbox">${buildQ(pool,qi)}</div>`:''}`;
+}
+
+function toggleM(){showM=!showM;renderPhrase();}
+
+function masterPhrase(jp){
+  if(!ud().mastered)ud().mastered=[];
+  if(!ud().mastered.includes(jp)){ud().mastered.push(jp);save();}
+  renderPhrase();
+}
+
+function unmaster(jp){
+  ud().mastered=(ud().mastered||[]).filter(x=>x!==jp);save();renderVault();
+}
+
+function renderVault(){
+  const mastered=ud().mastered||[];
+  document.getElementById('vault-lbl').textContent=mastered.length+'개';
+  if(mastered.length===0){
+    document.getElementById('vault-content').innerHTML=`<div class="vault-empty">아직 보관된 표현이 없어요 🌱<br><br>여행 표현에서 완벽히 외운 문장의<br>"⭐ 완벽히 외웠어요" 버튼을 누르면<br>여기에 저장돼요.</div>`;
+    return;
+  }
+  let html='<div style="padding-top:8px">';
+  TOPICS.forEach(t=>{
+    const items=t.phrases.filter(p=>mastered.includes(p.jp));
+    if(!items.length)return;
+    html+=`<div class="v-sec-lbl">${t.icon} ${t.name} · ${items.length}개</div>`;
+    items.forEach(p=>{
+      const jp_safe=p.jp.replace(/'/g,"&#39;");
+      html+=`<div class="vc">
+        <div class="vc-top">
+          <div class="vc-main"><div class="vc-jp">${p.jp}</div><div class="vc-ro">${p.ro}</div><div class="vc-kr">${p.kr}</div></div>
+          <button class="spk-btn" onclick="spkT('${jp_safe}',this)">🔊</button>
+        </div>
+        <div class="vc-actions">
+          <button class="vc-btn vc-ok" onclick="spkT('${jp_safe}',this)">🔊 발음 다시 확인</button>
+          <button class="vc-btn vc-no" onclick="unmaster('${jp_safe}')">↩ 다시 학습할래요</button>
+        </div>
+      </div>`;
+    });
+  });
+  html+='</div>';
+  document.getElementById('vault-content').innerHTML=html;
+}
+
+function buildQ(pool,idx){
+  const p=pool[idx],opts=shuffle([p.kr,...pool.filter((_,i)=>i!==idx).map(x=>x.kr).slice(0,3)]);
+  return`<div class="q-lbl">🧠 퀴즈 — 뜻을 맞혀보세요</div>
+    <div class="q-q">${p.jp}</div>
+    <div class="q-opts">${opts.map(o=>`<button class="qopt" onclick="checkQ(this,'${p.kr.replace(/'/g,"&#39;")}','${p.jp.replace(/'/g,"&#39;")}')">${o}</button>`).join('')}</div>
+    <div class="q-res" id="qres"></div>
+    <button class="q-next" id="qnext" onclick="nextQ()">다음 문제 →</button>`;
+}
+
+function checkQ(btn,correct,jp){
+  if(QA)return;QA=true;
+  const ok=btn.textContent.trim()===correct;
+  document.querySelectorAll('.qopt').forEach(b=>{b.disabled=true;if(b.textContent.trim()===correct)b.classList.add('correct');});
+  if(!ok)btn.classList.add('wrong');
+  const r=document.getElementById('qres');r.textContent=ok?'정답! 잘 하셨어요 👏':'정답: '+correct;r.style.color=ok?'#2e7d32':'#c62828';
+  document.getElementById('qnext').style.display='inline-block';
+  if(ok){markT(CT.id,jp);setTimeout(()=>renderPhrase(),300);}
+}
+
+function nextQ(){
+  QA=false;
+  const pool=(ud().mastered||[]).length>0?CT.phrases.filter(p=>!(ud().mastered||[]).includes(p.jp)):CT.phrases;
+  const p=pool.length>=2?pool:CT.phrases;
+  let n;do{n=Math.floor(Math.random()*p.length);}while(n===QI&&p.length>1);QI=n;
+  document.getElementById('qbox').innerHTML=buildQ(p,QI);
+}
+
 function renderHira(){
   const learned=ud().hira||[];
   document.getElementById('hira-lbl').textContent=learned.length+'/'+ALL_HIRA.length;
@@ -347,76 +537,24 @@ function renderHira(){
         </div>`).join('')}</div>`).join('')}
     <div class="tip-box">💡 외울 필요 없어요. 소리로 먼저 익히면 자연스럽게 눈에 들어와요.</div>`;
 }
+
 function renderKata(){
   const learned=ud().kata||[];
   document.getElementById('kata-lbl').textContent=learned.length+'/'+ALL_KATA.length;
   document.getElementById('kata-content').innerHTML=`
-    <div class="kintro">메뉴판에서 자주 보이는 단어들이에요.<br>대부분 외래어 발음 그대로라 의외로 금방 읽혀요.<br>터치하면 발음을 들을 수 있어요.</div>
-    ${KATA_GROUPS.map(g=>`
-      <div class="kg-lbl">${g.label}</div>
+    <div class="kintro">메뉴판에서 자주 보이는 단어들이에요.<br>대부분 외래어 발음 그대로라 금방 익혀져요.</div>
+    ${KATA_GROUPS.map(g=>`<div class="kg-lbl">${g.label}</div>
       <div class="kcards">${g.items.map(item=>{
         const sid='kc-'+[...item.k].map(c=>c.codePointAt(0).toString(16)).join('');
         return`<div class="kcard${learned.includes(item.k)?' lk':''}" id="${sid}" onclick="spkK('${item.k.replace(/'/g,"&#39;")}')">
-          <div class="k-c">${item.k[0]}</div>
-          <div><div class="k-w">${item.k}</div><div class="k-k">${item.kr} · ${item.r}</div></div>
+          <div class="k-c">${item.k[0]}</div><div><div class="k-w">${item.k}</div><div class="k-k">${item.kr} · ${item.r}</div></div>
         </div>`;
       }).join('')}</div>`).join('')}
-    <div class="tip-box">💡 ビール→beer, コーヒー→coffee — 외래어 발음 그대로라 한번 보면 금방 익혀져요.</div>`;
+    <div class="tip-box">💡 ビール→beer, コーヒー→coffee — 외래어 그대로라 한번 들으면 바로 알아요.</div>`;
 }
-function renderTopics(){
-  document.getElementById('topic-grid').innerHTML=TOPICS.map(t=>{
-    const done=(ud().travel[t.id]||[]).length,pct=Math.round(done/t.phrases.length*100);
-    return`<div class="tc" onclick="showTopic('${t.id}')">
-      <div class="tc-icon">${t.icon}</div><div class="tc-name">${t.name}</div>
-      <div class="tc-cnt">${done}/${t.phrases.length} 완료</div>
-      <div class="tc-bar"><div class="tc-fill" style="width:${pct}%"></div></div>
-    </div>`;
-  }).join('');
-}
-function showTopic(id){CT=TOPICS.find(t=>t.id===id);QI=Math.floor(Math.random()*CT.phrases.length);QA=false;document.getElementById('phrase-title').textContent=CT.icon+' '+CT.name;renderPhrase();showSc('sc-phrase');}
-function renderPhrase(){
-  const t=CT,done=ud().travel[t.id]||[];
-  const isSrch=t.yt.url.includes('results');
-  const ytBdg=isSrch?'<span style="font-size:10px;padding:2px 6px;background:#fff8ee;color:#92400e;border-radius:4px;margin-left:4px">검색</span>':'<span style="font-size:10px;padding:2px 6px;background:#f0faf0;color:#2e7d32;border-radius:4px;margin-left:4px">추천</span>';
-  document.getElementById('phrase-lbl').textContent=done.length+'/'+t.phrases.length;
-  document.getElementById('phrase-content').innerHTML=`
-    <a class="yt-btn" href="${t.yt.url}" target="_blank" rel="noopener">
-      <div class="yt-logo"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.7 2.7 0 00-1.9-1.9C18 5 12 5 12 5s-6 0-7.7.3A2.7 2.7 0 002.4 7.2 28 28 0 002 12a28 28 0 00.4 4.8 2.7 2.7 0 001.9 1.9C6 19 12 19 12 19s6 0 7.7-.3a2.7 2.7 0 001.9-1.9A28 28 0 0022 12a28 28 0 00-.4-4.8z"/><polygon points="10,15 15,12 10,9" fill="white"/></svg></div>
-      <div class="yt-info"><div class="yt-t">${t.yt.title}${ytBdg}</div><div class="yt-s">${t.yt.sub}</div></div>
-      <span class="ext-icon">↗</span>
-    </a>
-    <div class="pl">${t.phrases.map(p=>{
-      const isL=done.includes(p.jp);
-      return`<div class="pc${isL?' done':''}">
-        <div class="pm"><div class="p-jp">${p.jp}</div><div class="p-ro">${p.ro}</div><div class="p-kr">${p.kr}</div></div>
-        ${isL?'<div class="done-dot"></div>':''}
-        <button class="spk-btn" onclick="spkP('${p.jp.replace(/'/g,"&#39;")}','${t.id}',this)" aria-label="발음">🔊</button>
-      </div>`;
-    }).join('')}</div>
-    <div class="qbox" id="qbox">${buildQ(t)}</div>`;
-}
-function buildQ(t){
-  const p=t.phrases[QI],opts=shuffle([p.kr,...t.phrases.filter((_,i)=>i!==QI).map(x=>x.kr).slice(0,3)]);
-  return`<div class="q-lbl">🧠 퀴즈 — 뜻을 맞혀보세요</div>
-    <div class="q-q">${p.jp}</div>
-    <div class="q-opts">${opts.map(o=>`<button class="qopt" onclick="checkQ(this,'${p.kr.replace(/'/g,"&#39;")}','${p.jp.replace(/'/g,"&#39;")}')">${o}</button>`).join('')}</div>
-    <div class="q-res" id="qres"></div>
-    <button class="q-next" id="qnext" onclick="nextQ()">다음 문제 →</button>`;
-}
-function checkQ(btn,correct,jp){
-  if(QA)return;QA=true;
-  const ok=btn.textContent.trim()===correct;
-  document.querySelectorAll('.qopt').forEach(b=>{b.disabled=true;if(b.textContent.trim()===correct)b.classList.add('correct');});
-  if(!ok)btn.classList.add('wrong');
-  const r=document.getElementById('qres');r.textContent=ok?'정답! 잘 하셨어요 👏':'정답: '+correct;
-  r.style.color=ok?'#2e7d32':'#c62828';
-  document.getElementById('qnext').style.display='inline-block';
-  if(ok){markT(CT.id,jp);setTimeout(()=>renderPhrase(),300);}
-}
-function nextQ(){QA=false;let n;do{n=Math.floor(Math.random()*CT.phrases.length);}while(n===QI&&CT.phrases.length>1);QI=n;document.getElementById('qbox').innerHTML=buildQ(CT);}
+
 function spkT(text,btn){
-  if(!window.speechSynthesis)return;
-  window.speechSynthesis.cancel();
+  if(!window.speechSynthesis)return;window.speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=0.85;
   document.querySelectorAll('.spk-btn,.spk-xs').forEach(b=>b.classList.remove('speaking'));
   if(btn){btn.classList.add('speaking');u.onend=()=>btn.classList.remove('speaking');}
@@ -443,5 +581,6 @@ function markT(tid,jp){if(!ud().travel[tid])ud().travel[tid]=[];if(!ud().travel[
 function shuffle(a){return a.slice().sort(()=>Math.random()-.5);}
 renderUS();
 </script>
-</body>
-</html>
+
+
+</body></html>
